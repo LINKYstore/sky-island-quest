@@ -109,3 +109,12 @@ body[data-level="9"] .castle-teaser{max-width:88vw;z-index:24}
 @keyframes altarDust{0%{opacity:0}25%{opacity:.95}100%{opacity:0;transform:translateY(-12px)}}
 .free-flight > :not(#game),
 .free-flight #game > :not(#world){display:none!important}
+
+#game-version {
+  position:absolute;z-index:6;left:max(14px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));
+  color:#fff0cf;background:#162537b8;border-radius:5px;padding:2px 5px;
+  font:500 11px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none
+}
+@media(pointer:coarse){
+  #game-version {left:max(22px,env(safe-area-inset-left));bottom:calc(max(25px,env(safe-area-inset-bottom)) + 83px)}
+}

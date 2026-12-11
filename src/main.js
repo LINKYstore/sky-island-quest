@@ -1,4 +1,5 @@
 import { WebGLRenderer } from 'three';
+import { version } from '../package.json';
 import { completionKey, createProgressStore } from './progressStore.js';
 import { playableLevels, directorEnabled } from './playableLevels.js';
 import './style.css';
@@ -23,6 +24,7 @@ async function start() {
     return;
   }
   const canvas = document.getElementById('world');
+  document.getElementById('game-version').textContent = 'v'+version;
   const renderer = new WebGLRenderer({
     canvas, antialias: false, logarithmicDepthBuffer: true, powerPreference: 'high-performance'
   });
