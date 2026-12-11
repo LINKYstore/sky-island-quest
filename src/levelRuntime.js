@@ -4,7 +4,7 @@ import {makePlayerHero} from './playerHero.js';
 import {mountPhotoMode} from './photoMode.js';
 import {actionKeys,mountHeroActions,mountWardrobe} from './heroControls.js';
 import {mountTouchTools} from './touchTools.js';
-import {makeSkills,wingDiscovery} from './playerSkills.js';
+import {canUseFlight,makeSkills,wingDiscovery} from './playerSkills.js';
 import {makeIceRescue} from './iceRescue.js';
 import './iceRescue.css';
 import {twinFilmRate,rightRiseStart,towersReady} from './pierRise.js';
@@ -195,7 +195,8 @@ export function mountLevel(renderer, {levelId: level, previewMode: previewNode, 
     const result=$('result');
     mountMusic(scope);
     const skills=makeSkills(scene,hero,forest?[]:scenery.altarGroups,sparks,(text,ms)=>oracle?.caption(text,ms),
-      ()=>!freeFlight&&(!woodland||woodland.canMove)&&phase==='explore'&&!trial?.busy&&!story?.engaged&&!rescue?.busy&&!discovery?.busy&&!inventory.open&&!puzzle?.dragging&&!puzzle?.busy&&!result.open&&!scroll?.dialog.open&&!photo.open&&!wardrobe.open,progressStore,scope,cast,twins);
+      ()=>!freeFlight&&(!woodland||woodland.canMove)&&phase==='explore'&&!trial?.busy&&!story?.engaged&&!rescue?.busy&&!discovery?.busy&&!inventory.open&&!puzzle?.dragging&&!puzzle?.busy&&!result.open&&!scroll?.dialog.open&&!photo.open&&!wardrobe.open,progressStore,scope,cast,level);
+    const canFly=()=>canUseFlight(level,skills.wing);
     const discovery=twins?wingDiscovery(scene,traveler,cat,sparks,oracle,inventory,()=>!inAir&&canAct(),scope):null;
     const story=puzzle?makeRubyStory(scene,traveler,scenery,inventory,sparks,guide,camera,twins,twins?skills.acknowledge:null,routes,scope):null;
     const rescue=twins?makeIceRescue(scene,traveler,inventory,sparks,oracle,guide,()=>{
@@ -233,12 +234,12 @@ export function mountLevel(renderer, {levelId: level, previewMode: previewNode, 
     }
     const {draw:drawHeroActions,setCastPrompt,element:heroActions}=mountHeroActions(quickAction,scope);
     mountTouchTools([heroActions,wardrobe.element,photo.element],scope);
-    const holdingGlide=()=>inAir&&vy<1&&(!twins||skills.wing)&&(keys.has('Space')||touchJump);
+    const holdingGlide=()=>canFly()&&inAir&&vy<1&&(keys.has('Space')||touchJump);
     function quickAction(id){
       if(id==='cast'&&woodland?.awaitingSpell){woodland.collect();return;}
       if(!canAct())return;
       if(id==='flight'){
-        if(twins&&!skills.wing)return;
+        if(!canFly())return;
         if(flightMode==='glide'||flightMode==='dive'||flightMode==='ground'&&holdingGlide()){flightMode='landing';return;}
         if(flightMode==='landing')return;
         flightMode='glide';emote='';
@@ -246,6 +247,7 @@ export function mountLevel(renderer, {levelId: level, previewMode: previewNode, 
         return;
       }
       if(id==='dive'){
+        if(!canFly())return;
         if(flightMode==='glide'||flightMode==='dive'||flightMode==='ground'&&holdingGlide()){
           const alreadyDiving=flightMode==='dive'||flightMode==='ground'&&(down('ShiftLeft','ShiftRight')||joystick.lengthSq()>.72);
           flightMode=alreadyDiving?'glide':'dive';
@@ -401,7 +403,7 @@ export function mountLevel(renderer, {levelId: level, previewMode: previewNode, 
       const idleExplore=phase==='explore'&&!photo.open&&!wardrobe.open
         &&!skills.open&&!inventory.open&&!story?.engaged&&!discovery?.busy&&!rescue?.busy
         &&!trial?.busy&&!puzzle?.busy&&!puzzle?.dragging&&!result.open&&!scroll?.dialog.open&&!oracle?.awaitingConfirmation;
-      if(e.code==='Tab'&&!e.shiftKey&&!e.target.closest?.('.touch-tools')&&(freeFlight||idleExplore)){
+      if(e.code==='Tab'&&!e.shiftKey&&!e.target.closest?.('.touch-tools')&&(freeFlight||canFly()&&idleExplore)){
         e.preventDefault();e.stopImmediatePropagation();
         if(!e.repeat)toggleFreeFlight();
       }else if(freeFlight){
@@ -457,6 +459,15 @@ export function mountLevel(renderer, {levelId: level, previewMode: previewNode, 
       stickPointer=null;joystick.set(0,0);pad.firstElementChild.style.transform='';
     });
     const jump=$('jump');
+    const glideHint=document.querySelector('[data-glide-hint]');
+    let displayedFlight;
+    function drawFlightAccess(allowed){
+      if(allowed===displayedFlight)return;
+      displayedFlight=allowed;
+      glideHint.hidden=!allowed;
+      jump.setAttribute('aria-label',allowed?'跳跃，长按滑翔':'跳跃');
+    }
+    drawFlightAccess(canFly());
     scope.listen(jump,'pointerdown',e=>{jump.setPointerCapture(e.pointerId);touchJump=true;quickAction('jump');});
     scope.listen(jump,'lostpointercapture',()=>{touchJump=false;});
     scope.listen($('sound'),'click',toggleAudio);
@@ -978,7 +989,9 @@ export function mountLevel(renderer, {levelId: level, previewMode: previewNode, 
         discovery?.update(dt,camera,pose);skills.update(dt);
       }
       photo.update();wardrobe.update();
-      drawHeroActions(canAct(),flightMode==='ground'&&pose.glide===1?(pose.diving?'dive':'glide'):flightMode,inAir,emote,!twins||skills.wing);
+      const flightAvailable=canFly();
+      drawFlightAccess(flightAvailable);
+      drawHeroActions(canAct(),flightMode==='ground'&&pose.glide===1?(pose.diving?'dive':'glide'):flightMode,inAir,emote,flightAvailable);
       emoteTime=Math.max(0,emoteTime-dt);if(!emoteTime||inAir)emote='';
       castTime=Math.max(0,castTime-dt);
       takeoffTime=Math.max(0,takeoffTime-dt);

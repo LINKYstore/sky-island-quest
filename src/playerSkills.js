@@ -12,7 +12,12 @@ export function wings(size){
   }
   pair.scale.setScalar(size);return pair;
 }
-export function makeSkills(scene,hero,altars,sparks,notify,canCast,progressStore,scope,onCast,twin=false){
+export function canUseFlight(level,wing){
+  return level>=3||level===2&&wing;
+}
+
+export function makeSkills(scene,hero,altars,sparks,notify,canCast,progressStore,scope,onCast,level){
+  const twin=level===2;
   const wingName=twin?'隐形的翅膀':'光之翼';
   const key='sky-island-quest:twinSkills';
   let record;
@@ -40,7 +45,12 @@ export function makeSkills(scene,hero,altars,sparks,notify,canCast,progressStore
   const button=document.createElement('button');button.className='skills-button';button.textContent='⚡ 技能';document.querySelector('#game').append(button);
   const panel=document.createElement('dialog');panel.className='skills-sheet';panel.innerHTML='<h2>拯救玩家技能列表</h2><p></p><p></p><button>原地测试特效</button> <button>关闭</button>';document.body.append(panel);
   const [fly,wave]=panel.querySelectorAll('p'),[test,close]=panel.querySelectorAll('button');
-  function draw(){fly.textContent=wingName+'滑翔 · '+(record.wing?'已解锁':'待集齐三座暗黑界碑星芒')+' · 长按空格';wave.textContent='光能冲击波 · '+(record.wave?'已解锁':'收齐星芒后再确认一次错误演示')+' · 按 V 释放';test.disabled=!record.wave;}
+  function draw(){
+    fly.textContent=canUseFlight(level,record.wing)?'起飞 · 按 F ／ 滑翔 · 长按空格'
+      :level===1?'本关可跳跃。第二关获得隐形的翅膀后解锁起飞。':'起飞尚未解锁 · 集齐三座暗黑界碑的隐形的翅膀碎片';
+    wave.textContent='光能冲击波 · '+(record.wave?'已解锁':'收齐星芒后再确认一次错误演示')+' · 按 V 释放';
+    test.disabled=!record.wave;
+  }
   function save(){progressStore.setItem(key,JSON.stringify(record));draw();}
   function cast(){
     if(!record.wave||!canCast()||castAge<.85)return;
