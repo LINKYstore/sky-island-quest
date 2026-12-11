@@ -1,0 +1,41 @@
+.touch-tools[hidden],.touch-tools :is(.hero-actions,.wardrobe-entry,.photo-mode-toggle)[hidden] {display:none!important}
+.touch-tools {
+  --tools-top:160px;
+  position:fixed;z-index:11;top:var(--tools-top);right:max(12px,env(safe-area-inset-right));
+  display:flex;flex-direction:column;align-items:flex-end;gap:5px;
+  color:#fff2d4;font:500 13px/1.3 system-ui,sans-serif
+}
+.touch-tools>button {
+  min-height:42px;padding:7px 12px;border-radius:14px;background:#26384dea;border-color:#dac397a8;
+}
+.touch-tools-panel {
+  display:none;position:absolute;right:0;top:calc(100% + 5px);
+  width:min(252px,calc(100vw - 24px));
+  max-height:max(55px,calc(100dvh - var(--tools-top) - max(150px,env(safe-area-inset-bottom) + 130px)));
+  overflow:auto;overscroll-behavior:contain;
+  padding:8px;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));
+  border:1px solid #ddc69f9e;border-radius:16px;background:#202e44f5;box-shadow:0 14px 32px #0d182b65;
+}
+.touch-tools[data-open="true"] .touch-tools-panel {display:grid}
+body .touch-tools :is(.hero-actions,.wardrobe-entry,.photo-mode-toggle) {
+  position:static;inset:auto;margin:0;width:100%;max-width:none;
+}
+body .touch-tools .hero-actions {
+  display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:4px;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none
+}
+body .touch-tools .hero-actions button {
+  white-space:normal;min-height:40px;padding:4px 2px;font-size:12px
+}
+body .touch-tools .hero-actions button[aria-keyshortcuts="4"] {grid-column:1/-1}
+body .touch-tools :is(.wardrobe-entry,.photo-mode-toggle) {min-height:40px;border-radius:10px;padding:5px}
+.touch-tools:has(.hero-actions:not([hidden]) .prompted)>button {display:none}
+.touch-tools:has(.hero-actions:not([hidden]) .prompted) .touch-tools-panel {
+  display:block;position:static;width:auto;max-width:min(49vw,230px);padding:0;border:0;background:none;box-shadow:none
+}
+.touch-tools:has(.hero-actions:not([hidden]) .prompted) .hero-actions:not([hidden]) {display:block}
+.touch-tools:has(.hero-actions:not([hidden]) .prompted) :is(.hero-actions button:not(.prompted),.wardrobe-entry,.photo-mode-toggle) {display:none!important}
+.touch-tools:not(:has(:is(.hero-actions,.wardrobe-entry,.photo-mode-toggle):not([hidden]))),
+body:is(.wardrobe-open,.player-photo-open,.character-preview-open)>.touch-tools {display:none}
+body.touch-tools-layout>.cape-theme-picker {display:none!important}
+body.touch-tools-layout .wardrobe-panel .cape-theme-picker>div {flex-wrap:wrap}

@@ -36,7 +36,10 @@ export function mountPhotoMode(canvas,canOpen,stopMovement,scope){
     panel.hidden=true;
     pending=false;
     document.body.classList.remove('player-photo-open');
-    if(restoreFocus){button.hidden=!canOpen();button.focus();}
+    if(restoreFocus){
+      button.hidden=!canOpen();
+      (button.closest('.touch-tools')?.firstElementChild??button).focus();
+    }
   }
   button.onclick=()=>{
     if(!canOpen())return;
@@ -51,6 +54,7 @@ export function mountPhotoMode(canvas,canOpen,stopMovement,scope){
   });
   scope.add(()=>{close(false);button.remove();panel.remove();});
   return {
+    element:button,
     get open(){return !panel.hidden;},
     get motion(){return motion;},
     close,

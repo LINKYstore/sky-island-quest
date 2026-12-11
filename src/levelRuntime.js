@@ -3,6 +3,7 @@ import {line,dialogueChanged} from './morningDialogue.js';
 import {makePlayerHero} from './playerHero.js';
 import {mountPhotoMode} from './photoMode.js';
 import {actionKeys,mountHeroActions,mountWardrobe} from './heroControls.js';
+import {mountTouchTools} from './touchTools.js';
 import {makeSkills,wingDiscovery} from './playerSkills.js';
 import {makeIceRescue} from './iceRescue.js';
 import './iceRescue.css';
@@ -230,7 +231,8 @@ export function mountLevel(renderer, {levelId: level, previewMode: previewNode, 
     function canOpenWardrobe(){
       return !inAir&&(wardrobe?.open||canAct());
     }
-    const {draw:drawHeroActions,setCastPrompt}=mountHeroActions(quickAction,scope);
+    const {draw:drawHeroActions,setCastPrompt,element:heroActions}=mountHeroActions(quickAction,scope);
+    mountTouchTools([heroActions,wardrobe.element,photo.element],scope);
     const holdingGlide=()=>inAir&&vy<1&&(!twins||skills.wing)&&(keys.has('Space')||touchJump);
     function quickAction(id){
       if(id==='cast'&&woodland?.awaitingSpell){woodland.collect();return;}
@@ -399,7 +401,7 @@ export function mountLevel(renderer, {levelId: level, previewMode: previewNode, 
       const idleExplore=phase==='explore'&&!photo.open&&!wardrobe.open
         &&!skills.open&&!inventory.open&&!story?.engaged&&!discovery?.busy&&!rescue?.busy
         &&!trial?.busy&&!puzzle?.busy&&!puzzle?.dragging&&!result.open&&!scroll?.dialog.open&&!oracle?.awaitingConfirmation;
-      if(e.code==='Tab'&&!e.shiftKey&&(freeFlight||idleExplore)){
+      if(e.code==='Tab'&&!e.shiftKey&&!e.target.closest?.('.touch-tools')&&(freeFlight||idleExplore)){
         e.preventDefault();e.stopImmediatePropagation();
         if(!e.repeat)toggleFreeFlight();
       }else if(freeFlight){
@@ -412,7 +414,7 @@ export function mountLevel(renderer, {levelId: level, previewMode: previewNode, 
       if(rescue?.locked && e.code==='KeyT' && !e.repeat && !inventory.open && phase==='explore'){rescue.talk();return;}
       if(wardrobe.open||photo.open||skills.open||discovery?.busy||rescue?.busy||phase==='pierRise'||inventory.open||story?.engaged||trial?.busy||result.open||scroll?.dialog.open)return;
       if(e.target instanceof HTMLElement&&e.target.matches('input,select,textarea,[contenteditable]'))return;
-      if(e.code==='Space'&&e.target instanceof HTMLButtonElement&&e.target.closest('.hero-actions,.wardrobe-entry'))return;
+      if(e.code==='Space'&&e.target instanceof HTMLButtonElement&&e.target.closest('.hero-actions,.wardrobe-entry,.touch-tools'))return;
       if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&actionKeys[e.code]){
         e.preventDefault();if(!e.repeat)quickAction(actionKeys[e.code]);return;
       }

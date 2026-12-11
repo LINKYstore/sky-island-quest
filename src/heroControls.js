@@ -56,7 +56,7 @@ export function mountHeroActions(trigger,scope){
       buttons.get(id).setAttribute('aria-pressed',String(emote===id));
     }
   }
-  return {draw,setCastPrompt};
+  return {draw,setCastPrompt,element:bar};
 }
 
 export function mountWardrobe(traveler,canOpen,onOpen,scope){
@@ -101,7 +101,7 @@ export function mountWardrobe(traveler,canOpen,onOpen,scope){
     panel.hidden=true;
     document.body.classList.remove('wardrobe-open');
     document.body.append(themePicker);
-    if(restoreFocus)entry.focus();
+    if(restoreFocus)(entry.closest('.touch-tools')?.firstElementChild??entry).focus();
   }
   function toggle(){
     if(!panel.hidden){close();return;}
@@ -120,5 +120,5 @@ export function mountWardrobe(traveler,canOpen,onOpen,scope){
     if(event.code==='Escape'&&!panel.hidden){event.preventDefault();close();}
   });
   scope.add(()=>{close(false);entry.remove();panel.remove();});
-  return {get open(){return !panel.hidden;}, close, update(){entry.hidden=panel.hidden&&!canOpen();}};
+  return {element:entry,get open(){return !panel.hidden;}, close, update(){entry.hidden=panel.hidden&&!canOpen();}};
 }
