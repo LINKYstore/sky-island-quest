@@ -1,0 +1,26 @@
+#game[data-forest-stage] .marker.altar {pointer-events:auto;cursor:pointer;line-height:1.15}
+#game[data-forest-stage] .marker.altar:focus-visible,.hero-actions .prompted:focus-visible {outline:2px solid #fff0ac;outline-offset:4px}
+#game[data-forest-stage] .marker.altar b {display:none}
+#game[data-forest-stage] .marker.altar small {letter-spacing:.15em;color:#dbddcf}
+#game[data-forest-stage] .marker.forest-blessed {border-color:#ffe295;color:#fff0bb;background:#534424eb;box-shadow:0 0 12px #f9cd557a}
+#game[data-forest-stage] .marker.forest-sealed {background:#292e38eb;border-color:#636976;color:#b7bdc5;text-shadow:none}
+#game[data-forest-stage] .marker.forest-sealed small {color:#939ca6}
+#game[data-forest-stage] .marker.tick {font:600 clamp(11px,1.2vw,18px) Georgia,serif;text-shadow:0 1px 3px #071e2f,0 0 5px #122d44}
+.hero-actions button.prompted {max-width:100%;white-space:normal;border-color:#ffe6a7;color:#fff2cd;background:#594b33;font-weight:600;animation:forest-call 1.4s ease-in-out infinite alternate}
+@keyframes forest-call {from{box-shadow:0 0 0 1px #ffe9a975,0 0 8px #ffca6277}to{box-shadow:0 0 0 6px #ffe9a92b,0 0 24px #ffd976af}}
+#game .forest-speech {top:55%;transform:translate(-50%,-50%);width:min(32rem,86vw);padding:.65em 1em}
+#game[data-forest-stage] .forest-speech {transition:none}
+.forest-continue {position:fixed;z-index:15;top:43%;left:50%;transform:translateX(-50%);padding:.35em .9em;border:1px solid #eed29a70;border-radius:1em;background:#172723d9;color:#fff0cf;white-space:nowrap;cursor:pointer}
+#game[data-forest-stage="release"] .forest-continue {top:66%}
+#game[data-forest-stage]:is([data-forest-stage="scatter"],[data-forest-stage="tumble"],[data-forest-stage="retry"]) .forest-speech {top:30%}
+#game[data-forest-stage]:not([data-forest-stage="rescued"]) .keys,
+#game[data-forest-stage]:is([data-forest-stage="approach"],[data-forest-stage="capture"],[data-forest-stage="scatter"],[data-forest-stage="tumble"],[data-forest-stage="release"]) :is(#stick,#jump) {display:none}
+#game[data-forest-stage="oracle"] #guide,body:has(#game[data-forest-stage]:not([data-forest-stage="rescued"]))>.cape-theme-picker {display:none}
+#game[data-forest-stage]:is([data-forest-stage="demo"],[data-forest-stage="retry"]) .bottom {bottom:max(15vh,6rem)}
+#game[data-forest-stage] #markers .marker.altar.explained::after {display:none}
+.forest-mote {position:fixed;z-index:15;width:5px;height:5px;pointer-events:none;border-radius:50%;background:#fff2bf;box-shadow:0 0 6px 2px #ffcd72}
+.coin-increment {position:absolute;right:-.8em;top:-.4em;color:#ffe99b;text-shadow:0 1px 4px #493315}
+#game[data-forest-stage="rescued"] .heading .forest-portal-hint {margin-top:.55em;color:#e7ffdf}
+#game[data-forest-stage="passing"]::after {content:"";position:fixed;inset:0;z-index:30;pointer-events:none;background:radial-gradient(ellipse,#fffbe9,#b8eadb);animation:forest-passage .62s ease-in both}
+@keyframes forest-passage {from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero-actions button.prompted{animation:none;box-shadow:0 0 10px #ffdd76}}

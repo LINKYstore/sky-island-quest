@@ -1,0 +1,66 @@
+.character-preview {
+  position: fixed;
+  bottom: max(.6rem, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 22;
+  transform: translateX(-50%);
+  width: min(31rem, calc(100vw - 16px));
+  padding: .65rem .85rem;
+  color: #ffebc7;
+  background: #202e42ed;
+  border: 1px solid #f9da9390;
+  border-radius: 1rem;
+  box-shadow: 0 .6rem 2rem #15213070;
+  text-align: center;
+}
+.character-preview h2 { margin: 0 0 .4rem; font-size: 1.05rem }
+.character-preview-controls, .character-preview-controls [role=group] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem;
+}
+.character-preview button, .character-preview select {
+  font: inherit;
+  font-size: .82rem;
+  padding: .35rem .65rem;
+}
+.character-preview select { color: #ffebc7; background: #23374a; border: 1px solid #dfc89680; border-radius: 1rem }
+.character-preview button[aria-pressed=true] { background: #76603f; border-color: #ffe1a1 }
+.character-preview output { display: block; margin-top: .35rem; color: #ebd8ac; font-size: .75rem; overflow-wrap: anywhere }
+
+.character-preview-open #game > :not(#world),
+.character-preview-open #director {
+  visibility: hidden;
+}
+.character-preview-angle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  margin: .5rem auto 0;
+  font-size: .82rem;
+}
+.character-preview-angle input {
+  width: min(52%, 12rem);
+  accent-color: #f4d295;
+}
+
+.character-preview-gestures {
+  position: fixed;
+  inset: 0;
+  z-index: 21;
+  cursor: grab;
+  touch-action: none;
+}
+.character-preview-gestures:active { cursor: grabbing }
+.character-preview-hint {
+  margin: .35rem 0 0;
+  color: #ebd8ac;
+  font-size: .75rem;
+}
+.character-preview-hint span + span { display: none }
+@media (pointer: coarse) {
+  .character-preview-hint span { display: none }
+  .character-preview-hint span + span { display: inline }
+}

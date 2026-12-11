@@ -1,0 +1,122 @@
+{
+  "iceHint": {
+    "scene": "雪岛救猫",
+    "speaker": "先祖指引 · 跳上冰块",
+    "text": "冰层太厚了，光靠跳跃打不开，去左边石碑看看先祖的指引吧！"
+  },
+  "torchOffer": {
+    "scene": "雪岛救猫",
+    "speaker": "先祖 · 询问兑换",
+    "text": "救猫猫要用金币换两个火把，换不换？"
+  },
+  "torchYes": {
+    "scene": "雪岛救猫",
+    "speaker": "玩家选项 · 接受",
+    "text": "兑换火把"
+  },
+  "torchNo": {
+    "scene": "雪岛救猫",
+    "speaker": "玩家选项 · 暂缓",
+    "text": "等一等"
+  },
+  "torchBargain": {
+    "scene": "雪岛救猫",
+    "speaker": "先祖 · 交出火把",
+    "text": "你的金币刚好只够换一个火把哦～"
+  },
+  "stickPrice": {
+    "scene": "雪岛救猫",
+    "speaker": "主角 · 接过棍子",
+    "text": "这根棍子好贵"
+  },
+  "splitStick": {
+    "scene": "雪岛救猫",
+    "speaker": "主角 · 折棍前",
+    "text": "我把棍子折成两根就行。"
+  },
+  "iceMission": {
+    "scene": "雪岛救猫",
+    "speaker": "先祖 · 小猫获救",
+    "text": "这块岛屿被 冰域的魔法冰冻，勇士啊，请解开这个魔咒，拯救这个岛。"
+  },
+  "unsolved": {
+    "scene": "双生航线",
+    "speaker": "界碑指引 · 尚未解题",
+    "text": "拖动空中的二次式，先找出双根，再判断取哪一段。"
+  },
+  "wingDiscovery": {
+    "scene": "雪窝里的发现",
+    "speaker": "主角 · 蹲下查看",
+    "text": "这是隐形的翅膀。这次你也能飞了。"
+  },
+  "wingQuestion": {
+    "scene": "雪窝里的发现",
+    "speaker": "主角 · 小猫起飞",
+    "text": "等等，只有一对翅膀，我怎么办？"
+  },
+  "wingQuest": {
+    "scene": "雪窝里的发现",
+    "speaker": "先祖 · 碎片线索",
+    "text": "三座暗黑界碑里藏着星光金币和隐形的翅膀碎片。逐一触碰，收齐星芒，你也能飞过双生光桥。"
+  },
+  "closedTitle": {
+    "scene": "暗黑界碑试飞",
+    "speaker": "界碑一 · 闭端点",
+    "text": "严格 < 0 不含边界！"
+  },
+  "closedDetail": {
+    "scene": "暗黑界碑试飞",
+    "speaker": "界碑一 · 空气墙",
+    "text": "错用中括号 [ 会在 −2 桥头触发空气墙坍塌！"
+  },
+  "outsideTitle": {
+    "scene": "暗黑界碑试飞",
+    "speaker": "界碑二 · 取值范围",
+    "text": "小于取中间！"
+  },
+  "outsideDetail": {
+    "scene": "暗黑界碑试飞",
+    "speaker": "界碑二 · 断桥",
+    "text": "你飞向两边掉进断桥深渊啦！"
+  },
+  "reversedTitle": {
+    "scene": "暗黑界碑试飞",
+    "speaker": "界碑三 · 零点符号",
+    "text": "零点符号算反啦！"
+  },
+  "reversedDetail": {
+    "scene": "暗黑界碑试飞",
+    "speaker": "界碑三 · 双根",
+    "text": "x + 2 = 0 得 −2，x − 1 = 0 得 1。"
+  },
+  "outsideResult": {
+    "scene": "暗黑界碑试飞",
+    "speaker": "试飞反馈 · 双塔之间",
+    "text": "小于号 < 0 是把能量聚在两座先祖中间哦，大于号 > 0 才往两边飞！"
+  },
+  "reversedResult": {
+    "scene": "暗黑界碑试飞",
+    "speaker": "试飞反馈 · 找准零点",
+    "text": "先祖站在让括号等于 0 的位置：x + 2 = 0 是 −2，x − 1 = 0 是 1，正负号别搞反啦！"
+  },
+  "needWing": {
+    "scene": "星芒与光门",
+    "speaker": "先祖 · 缺少翅膀",
+    "text": "还差隐形的翅膀。去三座暗黑界碑看看它们收藏的星芒。"
+  },
+  "wingAward": {
+    "scene": "星芒与光门",
+    "speaker": "先祖指引 · 获得翅膀",
+    "text": "集齐三座暗黑界碑的星芒，你终于获得了属于自己的隐形的翅膀！"
+  },
+  "waveAward": {
+    "scene": "星芒与光门",
+    "speaker": "先祖指引 · 解锁技能",
+    "text": "执着求索的奖励！你领悟了主动技能【光能冲击波】（按 V 键释放）！"
+  },
+  "gateOracle": {
+    "scene": "星芒与光门",
+    "speaker": "先祖 · 光门结界",
+    "text": "光之子，你要完成你的修炼才能进入光域。"
+  }
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "name": "光锻工坊", "center": [-10, -5], "size": [7.8, 7.2, 3.45], "facing": 0.48, "banner": "#b8523a",
+    "walls": {"color": "#efd7ac", "timber": "#6d4533", "base": "#989294"},
+    "roof": {"color": "#733f37", "tile": "#9f5946", "rise": 1.68, "tip": 0.46},
+    "furniture": [
+      {"kind": "counter", "at": [0.85, -1.35]},
+      {"kind": "fireplace", "at": [-2.66, -2.98]},
+      {"kind": "anvil", "at": [-2.44, -1.05]},
+      {"kind": "weapons", "at": [2.82, -2.92], "yaw": -0.28},
+      {"kind": "weapons", "at": [-3.43, 0.75], "yaw": 1.570796},
+      {"kind": "rug", "at": [0.05, 1.22], "scale": 0.9, "color": "#914c40"},
+      {"kind": "chest", "id": "apprentice", "at": [2.86, 2.45], "yaw": -0.42}
+    ]
+  },
+  {
+    "name": "星辉秘术屋", "center": [0, -12], "size": [7.7, 7.2, 3.85], "facing": 0, "banner": "#674588",
+    "walls": {"color": "#c5b4d0", "timber": "#574469", "base": "#978aaa"},
+    "roof": {"color": "#41385f", "tile": "#7562a4", "rise": 2.48, "tip": 0.64},
+    "furniture": [
+      {"kind": "rug", "at": [0, 0.39], "scale": 1.42, "color": "#48306b"},
+      {"kind": "crystal", "at": [0, 0.18]},
+      {"kind": "alchemy", "at": [2.75, -0.46], "yaw": -1.570796},
+      {"kind": "bookshelf", "at": [-2.65, -3.04]},
+      {"kind": "bookshelf", "at": [-0.52, -3.04]},
+      {"kind": "bookshelf", "at": [-3.38, -0.98], "yaw": 1.570796},
+      {"kind": "bookshelf", "at": [-3.38, 1.13], "yaw": 1.570796},
+      {"kind": "counter", "at": [1.73, -2.38], "scale": 0.68}
+    ]
+  },
+  {
+    "name": "云栖旅店", "center": [10, -5], "size": [8.4, 7.4, 4.25], "facing": -0.48, "banner": "#c47746",
+    "walls": {"color": "#f4deba", "timber": "#745044", "base": "#a49a91"},
+    "roof": {"color": "#4e685d", "tile": "#678f82", "rise": 1.43, "tip": 0.44},
+    "furniture": [
+      {"kind": "rug", "at": [0, 1.26], "color": "#9b6455"},
+      {"kind": "bed", "id": "bed-left", "at": [-3.27, -1.83], "color": "#759a92"},
+      {"kind": "bed", "id": "bed-right", "at": [-1.71, -1.83], "color": "#ae777d"},
+      {"kind": "fireplace", "at": [-3.57, 0.32], "scale": 0.91, "yaw": 1.570796},
+      {"kind": "counter", "at": [2.26, -1.55]},
+      {"kind": "table", "at": [2.43, 1.64]},
+      {"kind": "chair", "at": [2.43, 2.7], "yaw": 3.141593, "color": "#759a92"},
+      {"kind": "chair", "at": [3.45, 1.64], "yaw": -1.570796, "color": "#ae777d"}
+    ]
+  }
+]

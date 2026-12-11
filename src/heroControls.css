@@ -1,0 +1,51 @@
+.hero-actions,.wardrobe-panel,.wardrobe-entry {
+  position: fixed;
+  z-index: 9;
+  color: #fff0cf;
+  background: #1e2c40d9;
+  border: 1px solid #e9c98279;
+  border-radius: .85rem;
+  backdrop-filter: blur(10px);
+}
+.hero-actions {
+  right: max(.75rem, env(safe-area-inset-right));
+  bottom: max(3rem, calc(env(safe-area-inset-bottom) + 1.6rem));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .25rem;
+  max-width: min(38rem, 80vw);
+  padding: .35rem;
+}
+.hero-actions[hidden] { display: none }
+.hero-actions button,.wardrobe-panel button,.wardrobe-entry {
+  padding: .36rem .63rem;
+  font: .82rem/1.35 system-ui,sans-serif;
+  white-space: nowrap;
+}
+.hero-actions button[aria-pressed=true] { background: #8e673dbb; border-color: #ffd987 }
+.hero-actions button:disabled { opacity: .4 }
+.wardrobe-entry {
+  right: max(1rem, env(safe-area-inset-right));
+  top: max(17.5rem, calc(env(safe-area-inset-top) + 16.5rem));
+}
+.wardrobe-panel {
+  z-index: 22;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: min(18rem, calc(100vw - 2rem));
+  padding: .85rem;
+}
+.wardrobe-panel > div { display: flex; align-items: center; justify-content: space-between }
+.wardrobe-panel h2 { font-size: 1.1rem; margin: 0 }
+.wardrobe-panel select { color: #fff0cf; background: #283a50; margin-top: .45rem; padding: .35rem }
+.wardrobe-panel > output:not(:empty) { display: block; margin-top: .35rem }
+.wardrobe-panel p { margin: .55rem 0 0; font-size: .77rem }
+.wardrobe-panel .cape-theme-picker { position: static; margin: .65rem 0 0; width: fit-content }
+.wardrobe-open #game > :not(#world),.wardrobe-open #director,
+.wardrobe-open .photo-mode-toggle,.wardrobe-open .wardrobe-entry { visibility: hidden }
+.character-preview-open .wardrobe-entry,.player-photo-open .wardrobe-entry { visibility: hidden }
+@media (pointer: coarse) {
+  .hero-actions { bottom: max(6.9rem, calc(env(safe-area-inset-bottom) + 5.9rem)); max-width: min(15rem, 52vw) }
+}
+.wardrobe-open .world-interaction-hint { visibility: hidden }

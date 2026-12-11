@@ -1,0 +1,52 @@
+{
+  "rescueOracle": {
+    "scene": "蓝宝石结界",
+    "speaker": "先祖神谕 · 小猫被困",
+    "text": "小猫被绝对值魔法困住了，勇士请用星之光解开绝对值"
+  },
+  "castSpell": {
+    "scene": "蓝宝石结界",
+    "speaker": "玩家动作 · 施法按钮",
+    "text": "星之光"
+  },
+  "receiveLight": {
+    "scene": "星之光",
+    "speaker": "储物袋 · 获得道具",
+    "text": "获得道具：绝对之光"
+  },
+  "chooseInterval": {
+    "scene": "三座先祖界碑",
+    "speaker": "先祖指引 · 选择或重试",
+    "text": "选择小猫能够到达的区间 · 点击界碑，或走近按 E"
+  },
+  "scatter": {
+    "scene": "三座先祖界碑",
+    "speaker": "中界碑 · 飞出结界",
+    "text": "区间向右无限延伸，小猫飞出 5 米结界迷失了！"
+  },
+  "tumble": {
+    "scene": "三座先祖界碑",
+    "speaker": "右界碑 · 滑落悬崖",
+    "text": "中心与方向错位，小猫掉下悬崖了！"
+  },
+  "resonanceRule": {
+    "scene": "解救之后",
+    "speaker": "先祖指引 · 结界说明",
+    "text": "以 4 为中心，左右各 5 格，−1 和 9 都在结界内。"
+  },
+  "portalGuide": {
+    "scene": "解救之后",
+    "speaker": "先祖指引 · 传送门",
+    "text": "走进或飞入先祖的光门，前往第四关。"
+  },
+  "callCoin": {
+    "scene": "解救之后",
+    "speaker": "左界碑 · 互动提示",
+    "text": "唤出金币"
+  },
+  "touchSeal": {
+    "scene": "解救之后",
+    "speaker": "暗黑界碑 · 互动提示",
+    "text": "触摸封印"
+  }
+}

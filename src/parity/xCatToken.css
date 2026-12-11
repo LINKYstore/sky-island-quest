@@ -1,0 +1,26 @@
+.xcat {
+  display:inline-flex;align-items:center;justify-content:center;width:1.13em;height:1.08em;vertical-align:-.17em;
+  color:#8beaff;line-height:1;flex:none;
+}
+.xcat svg {display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 .14em currentColor)}
+.xcat-pose {transform-box:view-box;transform-origin:50% 56%}
+.xcat-body {fill:color-mix(in srgb,currentColor 28%,#233350);stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.xcat-eyes,.xcat-rune {fill:none;stroke:#fff2bd;stroke-width:1.6;stroke-linecap:round}
+.xcat-eyes {transform-origin:center;transform-box:fill-box;animation:xcat-blink 6s infinite}
+.xcat-rune {animation:xcat-glow 3.1s ease-in-out infinite alternate}
+.xcat-neg,.xcat-negative .xcat-x {display:none}
+.xcat-negative {color:#ffce83}
+.xcat-negative .xcat-pose {transform:scaleX(-1)}
+.xcat-negative .xcat-neg {display:inline}
+.atlas-active .xcat-mirror .xcat-pose {animation:xcat-hop .78s cubic-bezier(.35,0,.28,1) both}
+@keyframes xcat-hop {
+  0%{transform:none}
+  38%{transform:translateY(-5px) scaleX(.22)}
+  78%{transform:translateY(-1px) scaleX(-1.08)}
+  100%{transform:scaleX(-1)}
+}
+@keyframes xcat-blink {0%,46%,50%,100%{opacity:1}48%{opacity:.08}}
+@keyframes xcat-glow {from{opacity:.65}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .xcat-eyes,.xcat-rune,.atlas-active .xcat-mirror .xcat-pose {animation:none}
+}

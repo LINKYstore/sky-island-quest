@@ -1,0 +1,6 @@
+base_character.glb is derived from Quaternius Universal Animation Library (Standard), CC0 1.0.
+Author: https://quaternius.com/packs/universalanimationlibrary.html
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://github.com/WaviestSun/atelier-packs/releases/download/characters-1/UAL1_Standard.glb
+Source SHA-256: 69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997
+Kept Idle_Loop, Walk_Loop and Sprint_Loop (renamed Idle, Walk and Run). The town adds Wave at runtime.

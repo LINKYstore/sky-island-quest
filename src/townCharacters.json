@@ -1,0 +1,14 @@
+{
+  "blacksmith": {"model":"npc_blacksmith.glb","name":"光锻工坊铁匠","color":"#a75139","trim":"#ffc66a","size":1.04},
+  "mage": {"name":"星辉秘术屋占星师","hat":"moon","prop":"staff","color":"#65518e","trim":"#ffd990","size":1},
+  "innkeeper": {"name":"云栖旅店掌柜","hat":"straw","prop":"lantern","color":"#bc7a43","trim":"#ffe29b","size":1},
+  "cartographer": {"name":"云游制图师先祖","hat":"feather","prop":"scroll","color":"#397e78","trim":"#ffe19d","size":1},
+  "residents": [
+    {"color":"#d989a4","trim":"#ffde9d","size":0.84},
+    {"color":"#9276bf","trim":"#ffe3ac","size":0.91},
+    {"color":"#5baea6","trim":"#ffdc87","size":0.98},
+    {"color":"#d5a442","trim":"#fff0ba","size":0.84},
+    {"color":"#e1d6b7","trim":"#e6b96d","size":0.91},
+    {"color":"#ac6865","trim":"#ffd288","size":0.98}
+  ]
+}

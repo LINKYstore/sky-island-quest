@@ -1,0 +1,32 @@
+#bag,#storage{position:absolute;z-index:6}
+#bag{padding:6px 9px;border-radius:50%;background:#243944ab;color:#ffe3a5}
+#bag svg{width:27px;height:27px;display:block}
+#bag.unread i{position:absolute;top:0;right:0;border-radius:50%;width:9px;height:9px;background:#ffd271;animation:lootGlow 1.4s infinite alternate}
+@keyframes lootGlow{to{box-shadow:0 0 10px 3px #ffd875}}
+#storage{right:2vw;width:min(315px,93vw);max-height:calc(100dvh - 12px);overflow:clip;padding:clamp(8px,2.5vh,18px);border:1px solid #e8cb8999;border-radius:22px 5px;background:linear-gradient(150deg,#293e4be8,#172539f3);backdrop-filter:blur(15px);color:#fff1c9;box-shadow:0 15px 45px #10232f77}
+#storage header{display:flex;align-items:center;justify-content:space-between}#storage h2{margin:0;font-size:24px}#storage header button{padding:2px 10px}
+#storage .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.slots>*{height:46px;border-radius:9px;background:#a4b4c012;border:1px solid #c1cbca40}.slots button{padding:4px;color:#ffd785}.slots .active{border-color:gold}
+#storage svg,#glove svg{width:35px;height:35px;filter:drop-shadow(0 0 4px #ffbf6377)}
+#storage article{margin-top:14px;border-top:1px solid #d2bd9744;padding-top:10px}#storage article svg,#glove svg{vertical-align:middle;margin-right:8px}#storage p{font-size:13px;line-height:1.65}
+#lootToast,#glove{position:absolute;z-index:5;left:50%;transform:translateX(-50%);color:#ffe3a5;background:#24364af0;border-radius:22px}
+#lootToast{top:18%;padding:9px 18px;opacity:0;pointer-events:none;transition:opacity .25s}#lootToast.visible{opacity:1}
+#glove{top:60%;padding:8px 18px;animation:glovePulse 1.25s infinite}
+@keyframes glovePulse{from{box-shadow:0 0 0 0 #ffd98f99}to{box-shadow:0 0 0 17px #ffd98f00}}
+.lootMeteor{position:fixed;pointer-events:none;z-index:8;width:14px;height:17px;border-radius:4px 60%;background:#ff8465;box-shadow:0 0 10px 4px #ffcc6c,0 0 24px #ff374c}
+#starCoins{position:absolute;z-index:6;display:flex;align-items:center;gap:.45em;color:#ead6ad;padding:.3em .7em;border:1px solid #e8d5b75c;border-radius:2em;background:#263341b8;font:500 14px/1.4 system-ui;pointer-events:none}
+.coinStar,.earnedStar{color:#765124;background:radial-gradient(circle at 35% 30%,#fff1bb,#d3a353 68%,#95723c);border:1px solid #ffeab0;border-radius:50%;text-align:center;display:inline-grid;place-items:center;width:1.35em;height:1.35em}
+.earnedStar{position:fixed;z-index:40;pointer-events:none;font-size:21px}
+.faultFrozen #game *,.faultFrozen #game *::before,.faultFrozen #game *::after{animation-play-state:paused!important}
+.skills-button{position:fixed;z-index:7;padding:.4em .65em;border:1px solid #e8d5b766;border-radius:2em;background:#233a48bd;color:#ffe7b3}.skills-sheet{max-width:84vw;padding:1.2rem 1.6rem;border:1px solid #e8d5b788;border-radius:1.1rem;background:#203846e8;backdrop-filter:blur(14px);color:#fff0c9}.skills-sheet button{margin:.4em .3em 0 0;padding:.4em .8em}
+
+#storage .storage-category{padding:.25rem .65rem;margin-bottom:.4rem;font-size:.85rem}
+@media(max-height:540px){
+  #storage h2{font-size:1rem}
+  #storage article{margin-top:5px;padding-top:4px}
+  #storage p{margin:.3rem 0;line-height:1.2}
+  #storage .slots>*{height:32px}
+  #storage svg{width:22px;height:22px}
+}
+
+

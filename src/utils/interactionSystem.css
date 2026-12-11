@@ -1,0 +1,39 @@
+.world-interaction-hint {
+  position: fixed;
+  z-index: 7;
+  transform: translate(-50%, -50%);
+  max-width: 90vw;
+  padding: .25rem .6rem;
+  border: 1px solid #f8df9b80;
+  border-radius: 1rem;
+  background: #273645e8;
+}
+.world-interaction-hint canvas { max-height: 2.6rem }
+.world-dialog {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(32rem, calc(100vw - 12px));
+  max-height: calc(100dvh - 12px);
+  overflow: clip;
+  text-align: center;
+  color: #fff0cf;
+  padding: clamp(.45rem, 2vh, .9rem) clamp(.55rem, 3vw, 1.2rem);
+  border: 1px solid #e6c588a0;
+  border-radius: 1.1rem;
+  background: linear-gradient(150deg, #36485cf5, #1f293cf5);
+  box-shadow: 0 .5rem 2rem #111c2d60;
+}
+.world-dialog::backdrop { background: #20294024 }
+.world-dialog h2 { font-size: clamp(.95rem, 3.7vw, 1.3rem); margin: 0 }
+.world-dialog p { margin: .45rem 0; line-height: 1; }
+.world-dialog p canvas { max-height: min(6.3rem, 33dvh); object-fit: contain }
+.world-dialog-controls { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center }
+.world-dialog-controls button {
+  padding: .35rem .65rem;
+  font-size: clamp(.78rem, 3.2vw, .95rem);
+  line-height: 1.2;
+}
+.world-dialog-controls button:disabled { opacity: .55; cursor: default }

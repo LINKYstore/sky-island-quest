@@ -1,0 +1,56 @@
+.photo-mode-toggle {
+  position: fixed;
+  z-index: 8;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(6.1rem, calc(env(safe-area-inset-bottom) + 5.3rem));
+  padding: .4rem .8rem;
+  background: #263648df;
+  color: #ffebc7;
+}
+.photo-mode-controls {
+  position: fixed;
+  z-index: 22;
+  inset: auto .55rem max(.7rem, env(safe-area-inset-bottom));
+  width: fit-content;
+  max-width: calc(100% - 1.1rem);
+  margin: auto;
+  padding: .55rem;
+  border: 1px solid #f9da9390;
+  border-radius: 1rem;
+  background: #202e42ed;
+  color: #ffebc7;
+  text-align: center;
+}
+.photo-mode-controls button { margin: .16rem; padding: .37rem .61rem; font-size: .82rem }
+.photo-mode-controls button[aria-pressed=true] { background: #76603f; border-color: #ffe1a1 }
+.player-photo-open #game > :not(#world),
+.player-photo-open #director { visibility: hidden }
+
+.cape-theme-picker {
+  position: fixed;
+  z-index: 8;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(8.65rem, calc(env(safe-area-inset-bottom) + 8rem));
+  margin: 0;
+  padding: .32rem .48rem .4rem;
+  border: 1px solid #f9da9385;
+  border-radius: .68rem;
+  background: #202e42e8;
+  color: #ffebc7;
+  font: .76rem/1.35 system-ui, sans-serif;
+}
+.cape-theme-picker legend { padding: .12rem .34rem; background: #202e42; border-radius: .38rem }
+.cape-theme-picker > div { display: flex; align-items: center; gap: .38rem }
+.cape-theme-picker button {
+  width: 1.65rem;
+  height: 1.65rem;
+  padding: 0;
+  border: 1px solid var(--cape-edge);
+  background: var(--cape-swatch);
+}
+.cape-theme-picker button[aria-pressed=true] { outline: 2px solid #fff0b9; outline-offset: 1px }
+.cape-theme-picker output { display: block; margin-top: .28rem }
+.character-preview-open .cape-theme-picker { display: none }
+@media (pointer: coarse) {
+  .cape-theme-picker button { width: 2rem; height: 2rem }
+}

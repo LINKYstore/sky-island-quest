@@ -1,0 +1,188 @@
+/* 第一关 UI 美术：暮色暖调半透明玻璃，细金线描边，文字带柔光。
+   只在 body.level1Art 下生效，布局与交互沿用原样式。 */
+.level1Art {
+  --l1-glass: rgba(74, 56, 72, .34);
+  --l1-glass-strong: rgba(66, 48, 66, .52);
+  --l1-line: rgba(255, 228, 182, .42);
+  --l1-line-soft: rgba(255, 236, 205, .22);
+  --l1-ink: #fff4e2;
+  --l1-gold: #ffd89a;
+  --l1-glow: 0 0 12px rgba(255, 214, 150, .55);
+}
+
+/* 通用玻璃卡片 */
+.level1Art :is(.hero-actions, .wardrobe-panel, .wardrobe-entry, .levelMenu summary, .levels, #starCoins,
+  .skills-button, .cape-theme-picker, #sound, .photo-mode-toggle, #director > summary) {
+  background: var(--l1-glass) !important;
+  border: 1px solid var(--l1-line) !important;
+  color: var(--l1-ink) !important;
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow: 0 6px 22px rgba(90, 50, 60, .18), inset 0 1px 0 rgba(255, 245, 225, .18);
+  text-shadow: 0 1px 6px rgba(70, 40, 50, .45);
+}
+
+/* 动作按钮：去掉独立底色，悬停时浮出金色 */
+.level1Art .hero-actions { padding: .3rem .4rem; gap: .2rem; border-radius: 999px; }
+.level1Art .hero-actions button {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px;
+  color: var(--l1-ink) !important;
+  letter-spacing: .06em;
+  transition: background .2s, border-color .2s, box-shadow .2s;
+}
+.level1Art .hero-actions button:hover:not(:disabled),
+.level1Art .hero-actions button:focus-visible {
+  background: rgba(255, 216, 154, .16) !important;
+  border-color: var(--l1-line) !important;
+  box-shadow: var(--l1-glow);
+}
+.level1Art .hero-actions button[aria-pressed=true] {
+  background: rgba(255, 206, 130, .28) !important;
+  border-color: var(--l1-gold) !important;
+  box-shadow: var(--l1-glow);
+}
+
+/* 石碑标签：从深蓝卡片改成悬浮光签，细线下划 */
+.level1Art .marker.altar {
+  background: linear-gradient(180deg, rgba(80, 58, 76, .30), rgba(80, 58, 76, .12)) !important;
+  border: 1px solid var(--l1-line-soft) !important;
+  border-radius: 14px !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 4px 18px rgba(90, 50, 60, .14);
+  text-shadow: 0 1px 4px rgba(60, 35, 45, .6), 0 0 14px var(--ink, #ffe7c2);
+}
+.level1Art .marker.altar b { height: 1.5px; opacity: .9; }
+
+/* 键位提示：更轻 */
+.level1Art .keys { color: rgba(255, 244, 226, .82); text-shadow: 0 1px 6px rgba(70, 40, 50, .55); }
+.level1Art .keys kbd {
+  background: rgba(255, 240, 215, .12) !important;
+  border: 1px solid var(--l1-line-soft) !important;
+  border-radius: 6px;
+}
+
+/* 底部引导文字 */
+.level1Art .bottom p { text-shadow: 0 1px 4px rgba(70, 40, 50, .65), 0 0 18px rgba(255, 210, 150, .45); letter-spacing: .12em; }
+
+/* 标题 */
+.level1Art .heading h1 { letter-spacing: .14em; text-shadow: 0 2px 14px rgba(90, 50, 60, .45), 0 0 24px rgba(255, 214, 150, .5); }
+
+/* 关卡切换当前项 */
+.level1Art .levels a[aria-current] { background: rgba(255, 230, 190, .85) !important; color: #5a4048 !important; }
+
+/* 题板：选项按钮与提示条 */
+.level1Art #photons:before { background: radial-gradient(ellipse, rgba(70, 48, 70, .42), transparent 70%); }
+.level1Art .runes button {
+  background: linear-gradient(120deg, rgba(86, 62, 84, .55), rgba(110, 78, 92, .42)) !important;
+  border-color: var(--l1-line) !important;
+  box-shadow: inset 0 0 14px rgba(255, 220, 170, .12), 0 3px 15px rgba(80, 45, 60, .2);
+  color: var(--l1-ink);
+}
+.level1Art .runes button:hover, .level1Art .runes button:focus-visible {
+  background: rgba(150, 110, 80, .6) !important;
+  border-color: var(--l1-gold) !important;
+}
+.level1Art #photons output:not(:empty) { background: var(--l1-glass-strong); border: 1px solid var(--l1-line-soft); }
+
+/* 顶部羽翼进度：菱形改为暖色 */
+.level1Art .diamonds i { background: rgba(110, 78, 92, .45); border-color: #fff0d2; }
+.level1Art #cloak { filter: drop-shadow(0 2px 8px rgba(90, 50, 60, .45)); }
+
+/* 斗篷配色面板 */
+.level1Art .cape-theme-picker { border-radius: 14px !important; }
+
+/* 晨岛：青蓝雾面、冰色描边和白金文字。 */
+.morningArt {
+  --morning-glass: rgba(53, 67, 94, .62);
+  --morning-line: rgba(219, 235, 255, .58);
+  --morning-ink: #fff0db;
+}
+.morningArt :is(.hero-actions,.wardrobe-panel,.wardrobe-entry,.levelMenu summary,.levels,#starCoins,
+  .skills-button,.cape-theme-picker,#sound,#music,.photo-mode-toggle,#director > summary,.runes button,#photons output:not(:empty)) {
+  background: var(--morning-glass);
+  border-color: var(--morning-line);
+  color: var(--morning-ink);
+  backdrop-filter: blur(12px);
+}
+.morningArt :is(.marker.altar,#photons.following-source p,.dialogue-confirm) {
+  color: var(--morning-ink);
+  border-color: var(--morning-line);
+  background: rgba(38, 51, 77, .76);
+}
+.morningArt #cloak strong::before,.morningArt #cloak strong::after {display:none;}
+.morningArt #photons:before {
+  background: radial-gradient(ellipse,rgba(45,59,93,.54),transparent 72%);
+}
+.morningArt :is(.ice-offer,.ice-thought:not([hidden])) {
+  width: max-content;
+  max-width: min(86vw,29rem);
+  padding: .65rem 1rem;
+  text-align: center;
+  border: 1px solid var(--morning-line);
+  border-radius: .9rem;
+  background: rgba(37,51,77,.87);
+  backdrop-filter: blur(12px);
+}
+.morningArt .ice-offer {overflow:visible;}
+.morningArt .ice-offer::backdrop {backdrop-filter:none;}
+.morningArt #photons.asking .runes button {background:#243447f5;color:#fff4dd;}
+.morningArt #photons.asking .runes button:is(:hover,:focus-visible) {background:#47546a;}
+.morningArt .oracle-caption {
+  border-color: var(--morning-line);
+  background: linear-gradient(90deg,transparent,rgba(37,51,77,.9) 14% 86%,transparent);
+}
+@media(max-width:600px) {
+  .morningArt #game .marker.altar {width:18vw;}
+  .morningArt #game .marker.altar:nth-child(even) {transform:translate(-50%,-2rem);}
+}
+
+.chapterArt {--chapter-glass:#253541cb;--chapter-ink:#fff1d8;--chapter-border:#ecdbba78}
+.chapterArt :is(.chapterMenu summary,.hero-actions,.cape-theme-picker,#starCoins,.skills-button,.wardrobe-entry,.photo-mode-toggle,#sound,#music,#director>summary){
+  background:var(--chapter-glass);color:var(--chapter-ink);border-color:var(--chapter-border);backdrop-filter:blur(10px)
+}
+.chapterArt .chapterMenu{top:12px;right:2vw;z-index:20}
+.chapterArt .chapterMenu summary{font-size:12px;padding:7px 12px}
+.chapterArt .chapterMenu .levels{width:max-content;max-width:95vw;background:#223340f0;right:0;top:35px}
+.chapterArt #sound{top:55px}
+.chapterArt #game .heading{
+  top:clamp(14px,3.4vh,36px);left:clamp(14px,3.5vw,60px);max-width:min(47vw,38rem);
+  padding:10px 16px 12px;border-radius:4px 18px 18px 4px;
+  background:linear-gradient(100deg,#172936bd 0%,#20323f88 65%,transparent 100%);
+  text-shadow:0 1px 5px #172332
+}
+.chapterArt #game .heading h1{font-size:clamp(21px,2.7vw,38px);line-height:1.12;margin:6px 0 8px}
+.chapterArt #game .heading p{margin:7px 0 3px;letter-spacing:.04em}
+.chapterArt #game .heading .formula{font-size:clamp(14px,1.6vw,24px)}
+.chapterArt .marker.altar{background:#253443e6;border:1px solid var(--chapter-border);border-radius:9px;color:#fff1d9}
+.chapterArt .marker:is(.tick,.rune){text-shadow:0 1px 3px #152332,0 0 4px #152332;font-weight:600}
+.chapterArt .hero-actions{max-width:min(43vw,30rem)}
+.chapterArt .bottom p{background:#233240b8;border-radius:8px;padding:3px 10px;width:fit-content;margin-inline:auto}
+.chapterArt .bottom p:empty{display:none}
+@media(max-width:680px){
+  .chapterArt #game .heading{left:8px;top:10px;max-width:min(56vw,calc(100vw - 203px));padding:7px 8px}
+  .chapterArt #game .heading h1{font-size:19px}
+  .chapterArt #game .heading .chapter{font-size:9px;letter-spacing:.1em}
+  .chapterArt #game .heading p,.chapterArt #game .heading .formula{font-size:12px}
+  .chapterArt .marker.altar{min-width:0;max-width:26vw;white-space:normal;font-size:11px}
+  .chapterArt .marker.altar:has(.proof){max-width:26vw;font-size:11px}
+  .chapterArt #sound{right:8px;top:49px;font-size:11px;padding:5px 8px}
+  .chapterArt #music,.chapterArt .skills-button{font-size:11px;padding:4px 7px}
+  .chapterArt .chapterMenu summary{font-size:11px}
+  body.chapterArt>.cape-theme-picker{display:none}
+  .chapterArt .hero-actions{bottom:max(45px,env(safe-area-inset-bottom));right:8px;max-width:calc(100vw - 86px);gap:3px;padding:4px}
+  .chapterArt .hero-actions button{font-size:12px;padding:4px 7px}
+  .chapterArt .photo-mode-toggle{left:8px;bottom:49px;padding:5px 9px;font-size:12px}
+  .chapterArt .bottom{bottom:max(10px,env(safe-area-inset-bottom))}
+  .chapterArt .bottom p{font-size:12px;margin:0 auto 3px}
+  .chapterArt .bottom .keys{display:none}
+}
+@media(max-width:680px) and (pointer:coarse){
+  .chapterArt .hero-actions,.chapterArt .photo-mode-toggle{bottom:max(106px,calc(env(safe-area-inset-bottom) + 96px))}
+  .chapterArt .bottom{width:calc(100vw - 170px)}
+}
+@media(min-width:681px){
+  .chapterArt .bottom p{margin-bottom:34px}
+}
